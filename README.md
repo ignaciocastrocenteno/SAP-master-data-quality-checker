@@ -11,7 +11,7 @@
 This framework empowers SAP Functional Consultants, Data Migration Engineers, MDG Consultants, and Developers to:
 - Audit master data across **MM (Material Master)**, **SD (Customer Master)**, **FI (Accounting Data)**, **Procurement (Vendor Master)**, and **S/4HANA (Business Partners)**.
 - Compute multi-level **Completeness & Quality Scores** (Record Level, Business Object Level, and Global SAP Instance Level).
-- Detect potential **duplicate entries** using fuzzy matching and attributes analysis.
+- Detect potential **duplicate entries** using exact Tax ID matches and Levenshtein distance fuzzy matching algorithms.
 - Maintain **configurable business rules** without hardcoding logic in programs.
 - Provide actionable findings with explicit root causes and remediation guidance.
 - Operate seamlessly in **100% offline environments** using Dependency Injection and mock datasets.
@@ -28,7 +28,7 @@ This framework empowers SAP Functional Consultants, Data Migration Engineers, MD
 | **Database Compatibility** | Classic Open SQL (`FOR ALL ENTRIES IN` for Oracle/SQL Server DBs) & SAP S/4HANA HANA DB Pushdown (CDS Views) |
 | **Security & Logging** | Explicit `AUTHORITY-CHECK` (`M_MATE_STA`, `V_VBAK_VKO`, `F_BKPF_BUK`, `B_BUPA_GRP`), SAP Application Log (`BAL_LOG_*`) |
 | **Execution** | Online, Batch, Simulation Mode, Read-Only |
-| **Testing** | ABAP Unit, Mock Repositories (`ZCL_MDQ_REPO_MOCK`), JSON Mock Datasets |
+| **Testing** | ABAP Unit (`ZCL_MDQ_*_TEST`), Mock Repositories (`ZCL_MDQ_REPO_MOCK`), JSON Mock Datasets |
 
 ---
 
@@ -54,7 +54,7 @@ This framework empowers SAP Functional Consultants, Data Migration Engineers, MD
 | DOMAIN & BUSINESS LOGIC LAYER                                                |
 |  - Quality Rule Engine: ZCL_MDQ_RULE_ENGINE                                  |
 |  - Scoring Engine: ZCL_MDQ_SCORING_ENGINE                                    |
-|  - Duplicate Engine: ZCL_MDQ_DUPLICATE_ENGINE                                |
+|  - Duplicate Engine: ZCL_MDQ_DUPLICATE_ENGINE (Levenshtein Distance Engine)   |
 +------------------------------------------------------------------------------+
                                       |
                                       v
@@ -95,7 +95,21 @@ This framework empowers SAP Functional Consultants, Data Migration Engineers, MD
 
 ---
 
-## 5. Repository Structure
+## 5. Duplicate Detection Engine & Levenshtein Distance Strategy
+
+To identify duplicate entries created by spelling variations, abbreviations, or missing spaces, the class `ZCL_MDQ_DUPLICATE_ENGINE` implements a multi-pass duplicate detection algorithm driven by normalized **Levenshtein Distance**:
+
+$$\text{Similarity (\%)} = \left( 1 - \frac{\text{Levenshtein}(S_1, S_2)}{\max(\text{len}(S_1), \text{len}(S_2))} \right) \times 100$$
+
+### Detection Passes & Thresholds:
+1. **Exact Tax ID Match (`100%`)**: Matches identical Tax IDs / NIFs (`STCD1` / `STCEG`) across Customer / Vendor records.
+2. **Fuzzy Corporate Name Match (`70% - 99%`)**: Computes Levenshtein distance on normalized company names (`NAME1`).
+3. **Fuzzy Address Match (`75% - 99%`)**: Computes distance on combined Street + Postal Code (`STRAS` + `PSTLZ`).
+4. **Fuzzy Material Description Match (`70% - 99%`)**: Computes distance on material descriptions (`MAKTX`) sharing the same Material Group (`MATKL`).
+
+---
+
+## 6. Repository Structure
 
 ```text
 SAP-master-data-quality-checker/
@@ -110,8 +124,11 @@ SAP-master-data-quality-checker/
 │   ├── ZCL_MDQ_REPOSITORY.clas.abap
 │   ├── ZCL_MDQ_REPO_MOCK.clas.abap
 │   ├── ZCL_MDQ_RULE_ENGINE.clas.abap
+│   ├── ZCL_MDQ_RULE_ENGINE_TEST.clas.abap
 │   ├── ZCL_MDQ_SCORING_ENGINE.clas.abap
+│   ├── ZCL_MDQ_SCORING_ENGINE_TEST.clas.abap
 │   ├── ZCL_MDQ_DUPLICATE_ENGINE.clas.abap
+│   ├── ZCL_MDQ_DUPLICATE_ENGINE_TEST.clas.abap
 │   ├── ZCL_MDQ_REPORT_SERVICE.clas.abap
 │   ├── ZCL_MDQ_AUTH_SERVICE.clas.abap
 │   ├── ZCL_MDQ_EXPORT_SERVICE.clas.abap
@@ -126,15 +143,15 @@ SAP-master-data-quality-checker/
 
 ---
 
-## 6. Development & Offline Mock Execution
+## 7. Development & Offline Mock Execution
 
 Because development is conducted in a greenfield environment without an active SAP ERP instance:
 1. **Dependency Injection**: Business logic classes request `ZIF_MDQ_REPOSITORY`.
 2. **Mock Repository (`ZCL_MDQ_REPO_MOCK`)**: Reads JSON mock datasets from `data/mock_*.json`.
-3. **ABAP Unit Validation**: Unit tests evaluate logic, rule validation thresholds, and score calculations 100% offline with production-grade reliability.
+3. **ABAP Unit Validation**: Unit tests (`ZCL_MDQ_RULE_ENGINE_TEST`, `ZCL_MDQ_SCORING_ENGINE_TEST`, `ZCL_MDQ_DUPLICATE_ENGINE_TEST`) evaluate rule thresholds, scoring deductions, and fuzzy matching 100% offline.
 
 ---
 
-## 7. License & Compliance
+## 8. License & Compliance
 
 This project is licensed under the Apache 2.0 License. It strictly adheres to SAP standard naming conventions, SAP Security guidelines, and Clean ABAP principles.

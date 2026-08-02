@@ -24,8 +24,11 @@ d:\Ignacio\Freelance\GitHub Projects\SAP-master-data-quality-checker\
 │   ├── ZCL_MDQ_REPOSITORY.clas.abap    # Production data access implementation (Open SQL / HANA)
 │   ├── ZCL_MDQ_REPO_MOCK.clas.abap     # Offline mock data access implementation
 │   ├── ZCL_MDQ_RULE_ENGINE.clas.abap   # Main rule execution engine (28 rules FR-001..FR-028)
+│   ├── ZCL_MDQ_RULE_ENGINE_TEST.clas.abap# ABAP Unit test suite for Rule Engine
 │   ├── ZCL_MDQ_SCORING_ENGINE.clas.abap# Master data quality score evaluator
-│   ├── ZCL_MDQ_DUPLICATE_ENGINE.clas.abap# Fuzzy & string similarity duplicate detector
+│   ├── ZCL_MDQ_SCORING_ENGINE_TEST.clas.abap# ABAP Unit test suite for Scoring Engine
+│   ├── ZCL_MDQ_DUPLICATE_ENGINE.clas.abap# Fuzzy Levenshtein string similarity duplicate detector
+│   ├── ZCL_MDQ_DUPLICATE_ENGINE_TEST.clas.abap# ABAP Unit test suite for Duplicate Engine
 │   ├── ZCL_MDQ_REPORT_SERVICE.clas.abap# Application service & execution orchestrator
 │   ├── ZCL_MDQ_AUTH_SERVICE.clas.abap  # SAP Authority check validator
 │   ├── ZCL_MDQ_EXPORT_SERVICE.clas.abap# Reporting & export formatting engine
