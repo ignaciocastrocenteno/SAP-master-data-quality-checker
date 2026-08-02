@@ -36,13 +36,26 @@ d:\Ignacio\Freelance\GitHub Projects\SAP-master-data-quality-checker\
 │   ├── ZCL_MDQ_EXPORT_SERVICE.clas.abap# Formatting & exporter (Excel XML & Comma-separated CSV)
 │   └── CX_MDQ_QUALITY_ERROR.clas.abap  # Class-based exception handler
 ├── integration/
-│   └── cds/
-│       ├── ZI_MDQ_MATERIALQUALITY.ddls.asddls     # Material Quality CDS View (S/4HANA)
-│       ├── ZI_MDQ_CUSTOMERQUALITY.ddls.asddls     # Customer Quality CDS View (S/4HANA)
-│       ├── ZI_MDQ_VENDORQUALITY.ddls.asddls       # Vendor Quality CDS View (S/4HANA)
-│       └── ZI_MDQ_BUSINESSPARTNERQUALITY.ddls.asddls# Business Partner Quality CDS View (S/4HANA)
+│   ├── cds/
+│   │   ├── ZI_MDQ_MATERIALQUALITY.ddls.asddls     # Material Quality CDS View (S/4HANA)
+│   │   ├── ZI_MDQ_CUSTOMERQUALITY.ddls.asddls     # Customer Quality CDS View (S/4HANA)
+│   │   ├── ZI_MDQ_VENDORQUALITY.ddls.asddls       # Vendor Quality CDS View (S/4HANA)
+│   │   └── ZI_MDQ_BUSINESSPARTNERQUALITY.ddls.asddls# Business Partner Quality CDS View (S/4HANA)
+│   └── odata/
+│       ├── metadata.xml                # OData V2 $metadata schema specification
+│       └── ZMDQ_ANNOTATIONS.xml        # SAP Fiori UI annotations (LineItem, DataPoint, Charts)
 ├── frontend/
-│   └── ui5/                            # SAPUI5 / Fiori Elements Analytical Dashboard
+│   └── ui5/
+│       └── webapp/
+│           ├── index.html              # SAPUI5 standalone launcher (sap_horizon theme)
+│           ├── manifest.json           # SAP Fiori application descriptor
+│           ├── Component.js            # UIComponent entry point
+│           ├── view/
+│           │   └── Main.view.xml       # Analytical Dashboard View (Tiles, Charts, Table)
+│           ├── controller/
+│           │   └── Main.controller.js  # Controller for filters, interactions, and export
+│           └── css/
+│               └── style.css           # Visual styling, elevation cards & status badges
 ├── data/
 │   ├── mock_mara.json                  # Mock dataset: Material Master (General Data)
 │   ├── mock_makt.json                  # Mock dataset: Material Descriptions
