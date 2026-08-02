@@ -16,6 +16,7 @@ d:\Ignacio\Freelance\GitHub Projects\SAP-master-data-quality-checker\
 │   ├── testing.md                      # ABAP Unit & Offline Mock testing strategy
 │   └── security.md                     # SAP Authority checks & BAL Logging specs
 ├── abap/
+│   ├── ZMDQ_CHECKER_REPORT.prog.abap   # Main executable ABAP report (Selection Screen & GUI UI)
 │   ├── ZIF_MDQ_CONSTANTS.intf.abap     # Core domain constants & threshold definitions
 │   ├── ZIF_MDQ_REPOSITORY.intf.abap    # Repository interface for data access
 │   ├── ZIF_MDQ_RULE_ENGINE.intf.abap   # Interface for quality rule engine
@@ -30,8 +31,9 @@ d:\Ignacio\Freelance\GitHub Projects\SAP-master-data-quality-checker\
 │   ├── ZCL_MDQ_DUPLICATE_ENGINE.clas.abap# Fuzzy Levenshtein string similarity duplicate detector
 │   ├── ZCL_MDQ_DUPLICATE_ENGINE_TEST.clas.abap# ABAP Unit test suite for Duplicate Engine
 │   ├── ZCL_MDQ_REPORT_SERVICE.clas.abap# Application service & execution orchestrator
+│   ├── ZCL_MDQ_REPORT_SALV.clas.abap   # SALV Grid presentation service with color highlighting
 │   ├── ZCL_MDQ_AUTH_SERVICE.clas.abap  # SAP Authority check validator
-│   ├── ZCL_MDQ_EXPORT_SERVICE.clas.abap# Reporting & export formatting engine
+│   ├── ZCL_MDQ_EXPORT_SERVICE.clas.abap# Formatting & exporter (Excel XML & Comma-separated CSV)
 │   └── CX_MDQ_QUALITY_ERROR.clas.abap  # Class-based exception handler
 ├── integration/
 │   └── cds/
